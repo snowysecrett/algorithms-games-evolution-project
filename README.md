@@ -28,12 +28,12 @@ From the repository root (tested with Python 3.9.1):
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-python -m experiments.chastain2014
+python -m experiments.chastain2014_deterministic
 ```
 
 - `evolution/state.py`: allele, fitness and frequency representations.
 - `evolution/update.py`: deterministic MWUA, selection and two-locus recombination updates.
-- `experiments/chastain2014.py`: example inputs and deterministic frequency trajectories.
+- `experiments/chastain2014_deterministic.py`: example inputs and deterministic frequency trajectories.
 - `experiments/formatting.py`: shared console table formatting.
 
 The current functions assume normalized input frequencies, a complete genotype dictionary, unique allele IDs across loci, and positive mean fitness. The experiment uses recombination fraction 0.5. A committed automated test suite is still planned.

@@ -29,4 +29,4 @@ All frequencies are rounded to four decimal places for display.
 | $A_3$ | $0.1205$ | $0.1442$ | $0.1085$ | $0.3732$ |
 | **Allele frequency** | $0.3265$ | $0.3859$ | $0.2876$ | $1.0000$ |
 
-Run: `python -m experiments.chastain2014`.
+Run: `python -m experiments.chastain2014_deterministic`.
