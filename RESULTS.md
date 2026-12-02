@@ -1,6 +1,6 @@
-# Simulation results (two-locus example, 22 Nov 2026)
+# Deterministic frequency simulation results (two-locus example, 22 Nov 2026)
 
-After ten generations from uniform genotype frequencies, comparing MWUA with selection followed by recombination ($r=0.5000$). Interior cells show genotype frequencies; the margins show allele frequencies.
+Deterministic frequency simulations after ten generations from uniform genotype frequencies, comparing MWUA with selection followed by recombination ($r=0.5000$), with no random sampling. Interior cells show genotype frequencies; the margins show allele frequencies.
 All frequencies are rounded to four decimal places for display.
 
 ## Fitness landscape

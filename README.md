@@ -7,7 +7,7 @@ This project studies how natural selection and sexual reproduction relate to the
 ## Planned work
 
 - Explain the mathematics and assumptions behind the connection.
-- Implement population-genetics and MWUA models, including simulations of finite populations.
+- Implement deterministic frequency simulations of population-genetics and MWUA models, then stochastic finite-population simulations.
 - Compare how allele frequencies change under different model settings.
 - Provide reproducible experiments, plots and code documentation.
 
@@ -18,9 +18,9 @@ This project studies how natural selection and sexual reproduction relate to the
 
 ## Status
 
-The first deterministic two-locus implementation is available: a reduced MWUA model and a full joint-frequency model with selection followed by recombination. The example runs both for ten generations and prints genotype and allele frequencies at generations 0, 1 and 10. Exact agreement with the paper's printed tables remains to be checked.
+The first slice, a deterministic frequency simulation for two loci, is implemented: a reduced MWUA model and a full joint-frequency model with selection followed by recombination. The example runs both for ten generations and prints genotype and allele frequencies at generations 0, 1 and 10. Both models update frequencies directly, with no random sampling or finite population size; the population-genetics model represents an infinite population. Exact agreement with the paper's printed tables remains to be checked.
 
-## Run the example
+## Run the deterministic frequency simulation
 
 From the repository root (tested with Python 3.9.1):
 
@@ -32,11 +32,15 @@ python -m experiments.chastain2014
 ```
 
 - `evolution/state.py`: allele, fitness and frequency representations.
-- `evolution/update.py`: MWUA, selection and two-locus recombination updates.
-- `experiments/chastain2014.py`: example inputs and model trajectories.
+- `evolution/update.py`: deterministic MWUA, selection and two-locus recombination updates.
+- `experiments/chastain2014.py`: example inputs and deterministic frequency trajectories.
 - `experiments/formatting.py`: shared console table formatting.
 
-The current functions assume normalized input frequencies, a complete genotype dictionary, unique allele IDs across loci, and positive mean fitness. The experiment uses recombination fraction 0.5. A committed automated test suite and finite-population simulations are still planned.
+The current functions assume normalized input frequencies, a complete genotype dictionary, unique allele IDs across loci, and positive mean fitness. The experiment uses recombination fraction 0.5. A committed automated test suite is still planned.
+
+## Next slice: stochastic finite-population simulation
+
+Use the existing selection and recombination updates to calculate offspring probabilities, then sample genotype counts for a fixed population size $N$ using a multinomial distribution. This introduces genetic drift. Start with the existing fitness landscape, recombination fraction $0.5$, $N=900$, uniform initial genotype counts and an explicit random seed. Then compare repeated runs for $N \in \{90, 900, 9000\}$ against the deterministic population-genetics trajectory, keeping selection strength fixed. This slice is planned, not yet implemented.
 
 ## Reference
 

@@ -1,3 +1,7 @@
+"""Deterministic frequency updates for MWUA, selection and two-locus recombination.
+
+These functions calculate frequencies directly without random sampling.
+"""
 from __future__ import annotations
 from . import state
 import math
@@ -40,7 +44,7 @@ def relative_genotype_fitness(genotype: state.Genotype, fitness_landscape: state
 def mwua_update(fitness_landscape: state.FitnessLandscape, 
                frequency_state: state.MWUAFrequencyState) -> state.MWUAFrequencyState:
     """
-    Performs one iteration of the MWUA loop (equation 1 of the paper).
+    Performs one deterministic MWUA frequency update using the fitness landscape.
     """
     supplied_mean_fitness = mean_fitness(fitness_landscape, frequency_state)
     return state.MWUAFrequencyState({
@@ -57,7 +61,7 @@ def mwua_update(fitness_landscape: state.FitnessLandscape,
 def general_selection_update(fitness_landscape: state.FitnessLandscape, 
                frequency_state: state.GeneralFrequencyState) -> state.GeneralFrequencyState:
     """
-    Performs one iteration of a general population genetics loop.
+    Performs the deterministic selection step on joint genotype frequencies.
     No linkage equilibrium assumed.
     """
     supplied_mean_fitness = mean_fitness(fitness_landscape, frequency_state)
@@ -75,9 +79,11 @@ def general_selection_update(fitness_landscape: state.FitnessLandscape,
 def general_recombination_update(frequency_state: state.GeneralFrequencyState, 
                          recombination_rate: float) -> state.GeneralFrequencyState:
     """
-    Performs one round of recombination, expecting the following parameters:
+    Performs the deterministic recombination step by summing over parental pairs
+    and copying masks; no parents or masks are randomly sampled.
+    Expects the following parameters:
     frequency_state: a post-selection general frequency state
-    recombination rate r: a parameter 0 < r <= 1/2.
+    recombination rate r: a parameter 0 <= r <= 1/2.
     Number of loci for each genotype is expected to be 2 as of now.
     
     Example: if parents g = (A3, B1), k = (A2, B3)
@@ -105,7 +111,7 @@ def general_recombination_update(frequency_state: state.GeneralFrequencyState,
             # Mask "01": first locus taken from parent g, second locus taken from parent k
             offspring[(parent_g[0], parent_k[1])] += pair_probability * recombination_rate / 2
             
-            # Mask "10": first locus taken from parent k, seocndl locus taken from parent g
+            # Mask "10": first locus taken from parent k, second locus taken from parent g
             offspring[(parent_k[0], parent_g[1])] += pair_probability * recombination_rate / 2
             
             # Mask "11": both loci taken from parent k

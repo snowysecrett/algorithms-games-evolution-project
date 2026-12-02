@@ -4,15 +4,16 @@ from experiments.formatting import print_frequency_table
 
 """
 Completion date: 2026-11-22
-We reproduce the worked example by Chastain et al. (2014), shown on Fig. 1 & Fig. 2
-of their paper. In the example shown, a haploid organism with two genetic loci A and
+Deterministic frequency simulations using the worked-example inputs from
+Chastain et al. (2014), Figures 1 and 2. Exact agreement with the printed tables
+remains to be checked. Both trajectories update frequencies without random sampling.
+In the example shown, a haploid organism with two genetic loci A and
 B has three allele variants in each of its two loci named A1, A2, A3, and B1, B2, B3
 respectively, totalling nine genotypes.
 """
 
 """
-We first run our independent MWUA implementation on the paper's example to check for 
-consistent results.
+First, run the deterministic MWUA frequency simulation on the paper's example.
 """
 
 
@@ -57,12 +58,13 @@ for generation in (0, 1, 10):
     print_frequency_table(
         mwua_iterative_states[generation],
         loci,
-        title=f"Generation {generation} — MWUA (linkage equilibrium)",
+        title=f"Generation {generation} — Deterministic MWUA (linkage equilibrium)",
     )
 
 """
-Next, we implement a selection-recombination model with recombination rate = 1/2
-without assuming linkage equilibrium. Check its outputs against MWUA.
+Next, run the deterministic population-genetics frequency simulation with
+selection followed by recombination at rate 1/2, without assuming linkage
+equilibrium. Compare its outputs against MWUA.
 """
 
 general_initial_state = state.GeneralFrequencyState({
@@ -86,5 +88,5 @@ for generation in (0, 1, 10):
     print_frequency_table(
         general_iterative_states[generation],
         loci,
-        title=f"Generation {generation} — Selection + recombination",
+        title=f"Generation {generation} — Deterministic selection + recombination",
     )

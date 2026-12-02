@@ -1,3 +1,4 @@
+"""State representations used by the deterministic frequency simulations."""
 from __future__ import annotations
 from dataclasses import dataclass
 from typing import List
@@ -29,7 +30,8 @@ class FitnessLandscape:
     
 class MWUAFrequencyState:
     """
-    Holds the genotype and allele frequencies, assuming linkage equilibrium.
+    Stores allele frequencies; genotype frequencies are products of allele frequencies.
+    Used by the deterministic MWUA simulation, assuming linkage equilibrium.
     This can represent our MWUA model but cannot represent a general population-genetics model.
     """
     def __init__(self, allele_frequencies: dict[Allele, float]) -> None:
@@ -41,7 +43,9 @@ class MWUAFrequencyState:
     
 class GeneralFrequencyState:
     """
-    Maintain genotype frequency for a general population-genetics model.
+    Stores the full joint genotype-frequency distribution without assuming linkage equilibrium.
+    Currently used by the deterministic population-genetics simulation.
+    This representation stores frequencies, not finite-population integer counts.
     """
     def __init__(self, genotype_frequencies: dict[Genotype, float]) -> None:
         self.genotype_frequencies = genotype_frequencies.copy()
