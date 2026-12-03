@@ -19,8 +19,6 @@ The code uses the paper's example: two loci, three alleles per locus and nine ge
 
 The deterministic script runs 10 generations and prints frequencies at generations 0, 1 and 10. The stochastic script runs 1000 generations and prints frequencies at generations 0, 1, 10 and 1000.
 
-We still need to check exact agreement with the paper's tables. The stochastic experiment extends the paper's example.
-
 ## Run the experiments
 
 From the repository root (tested with Python 3.9.1):
@@ -52,8 +50,8 @@ The same seed, inputs and software versions give the same stochastic run. Packag
 ## Next steps
 
 - Build a generalised simulation suite and a web interface to set up runs and view results visually.
-- Compare runs at $N = 90, 900, 9000, 90000, 900000$ with the deterministic population model. Keep selection strength fixed at first.
-- Compare results after $10, 100, 1000, 10000$ iterations.
+- Compare runs at $N = \{90, 900, 9000, 90000, 900000\}$ with the deterministic population model. Keep selection strength fixed at first.
+- Compare results after $T = \{10, 100, 1000, 10000\}$ iterations.
 - Add automated tests and save settings with each run's results.
 
 ## Reference
