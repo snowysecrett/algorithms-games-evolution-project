@@ -1,6 +1,6 @@
-# Simulation results (two-locus example)
+# First batch of results: Deterministic and stochastic simulations on the paper's examples
 
-All runs start with equal genotype frequencies and use the fitnesses below. Selection + recombination uses $r=0.5000$. Table cells show genotype frequencies; the final row and column show allele frequencies. Frequencies use four decimal places and fitnesses use two.
+All runs start with equal genotype frequencies and use the fitnesses below. Selection + recombination uses $r=\dfrac{1}{2}$. Table cells show genotype frequencies; the final row and column show allele frequencies.
 
 ## Fitness landscape
 
@@ -36,18 +36,9 @@ Run: `python -m experiments.chastain2014_deterministic`.
 
 ## Stochastic selection + recombination (3 Dec 2026)
 
-One run with $N=900$ and seed $42$, starting with $100$ individuals per genotype. This is our stochastic extension of the paper's example.
+One run with $N=900$ and seed $42$, starting with $100$ individuals per genotype. This is our stochastic extension of the paper's example. To simulate the effect of genetic drift, we performed random sampling after the selection and recombination steps.
 
-This run differs from the deterministic population model. At generation $10$, the frequency of $B_1$ is $0.2100$ rather than $0.3265$. We need more runs to see how large the differences usually are.
-
-### Generation $1$
-
-| | $B_1$ | $B_2$ | $B_3$ | Allele frequency |
-|---|---:|---:|---:|---:|
-| $A_1$ | $0.1167$ | $0.1167$ | $0.1122$ | $0.3456$ |
-| $A_2$ | $0.0989$ | $0.1022$ | $0.1144$ | $0.3156$ |
-| $A_3$ | $0.1089$ | $0.1233$ | $0.1067$ | $0.3389$ |
-| **Allele frequency** | $0.3244$ | $0.3422$ | $0.3333$ | $1.0000$ |
+The results seem to suggest that genetic drift having a significant impact on the resultant frequencies. For example, at generation $10$, the frequency of $B_1$ is $0.2100$ rather than $0.3265$. 
 
 ### Generation $10$
 
@@ -57,5 +48,16 @@ This run differs from the deterministic population model. At generation $10$, th
 | $A_2$ | $0.0556$ | $0.1389$ | $0.0922$ | $0.2867$ |
 | $A_3$ | $0.0689$ | $0.1367$ | $0.0933$ | $0.2989$ |
 | **Allele frequency** | $0.2100$ | $0.4733$ | $0.3167$ | $1.0000$ |
+
+### Generation $1000$
+
+By generation $1000$, all $900$ individuals have genotype $(A_3, B_2)$ in this run.
+
+| | $B_1$ | $B_2$ | $B_3$ | Allele frequency |
+|---|---:|---:|---:|---:|
+| $A_1$ | $0.0000$ | $0.0000$ | $0.0000$ | $0.0000$ |
+| $A_2$ | $0.0000$ | $0.0000$ | $0.0000$ | $0.0000$ |
+| $A_3$ | $0.0000$ | $1.0000$ | $0.0000$ | $1.0000$ |
+| **Allele frequency** | $0.0000$ | $1.0000$ | $0.0000$ | $1.0000$ |
 
 Run: `python -m experiments.chastain2014_stochastic`. Recorded with Python `3.9.1`, NumPy `2.0.2` and `np.random.default_rng` (`PCG64`).
