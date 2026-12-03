@@ -55,6 +55,7 @@ Inputs must have nonnegative frequencies that sum to one, all genotypes includin
 
 - Build a generalised simulation suite and a web interface to set up runs and view results visually.
 - Compare runs at $N = 90, 900, 9000, 90000, 900000$ with the deterministic population model. Keep selection strength fixed at first.
+- Compare results after $10, 100, 1000, 10000$ iterations.
 - Add automated tests and save settings with each run's results.
 
 ## Reference
