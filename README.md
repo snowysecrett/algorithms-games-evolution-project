@@ -53,7 +53,7 @@ Inputs must have nonnegative frequencies that sum to one, all genotypes includin
 
 ## Next steps
 
-- Build a shared Python runner and an HTML interface to set up runs and view results.
+- Build a generalised simulation suite and a web interface to set up runs and view results visually.
 - Compare repeated runs at $N \in \{90, 900, 9000\}$ with the deterministic population model. Keep selection strength fixed at first.
 - Add automated tests and save settings with each run's results.
 
