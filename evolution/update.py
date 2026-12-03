@@ -1,5 +1,5 @@
-"""Deterministic frequency updates for MWUA, selection and two-locus recombination.
-
+"""
+Deterministic frequency updates for MWUA, selection and two-locus recombination.
 These functions calculate frequencies directly without random sampling.
 """
 from __future__ import annotations

@@ -1,7 +1,3 @@
-from __future__ import annotations
-from evolution import state, update
-from experiments.formatting import print_frequency_table
-
 """
 Completion date: 2026-11-22
 Deterministic frequency simulations using the worked-example inputs from
@@ -11,6 +7,10 @@ In the example shown, a haploid organism with two genetic loci A and
 B has three allele variants in each of its two loci named A1, A2, A3, and B1, B2, B3
 respectively, totalling nine genotypes.
 """
+
+from __future__ import annotations
+from evolution import state, update
+from experiments.formatting import print_frequency_table
 
 """
 First, run the deterministic MWUA frequency simulation on the paper's example.

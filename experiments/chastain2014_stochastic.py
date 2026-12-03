@@ -57,7 +57,7 @@ N = 900 # Multiple of 9 needed since the initial state gives 1/9 for each genoty
 seed = 42
 rng = np.random.default_rng(seed)
 
-for i in range(0, 10):
+for i in range(0, 1000):
     fixed_population_iterative_states.append(
         stochastic.sample_population(
             update.general_recombination_update(
@@ -71,7 +71,7 @@ for i in range(0, 10):
         )
     )
     
-for generation in (0, 1, 10):
+for generation in (0, 1, 10, 1000):
     print_frequency_table(
         fixed_population_iterative_states[generation],
         loci,
