@@ -1,7 +1,6 @@
 # Simulation results (two-locus example)
 
-Deterministic frequency simulations after ten generations from uniform genotype frequencies, comparing MWUA with selection followed by recombination ($r=0.5000$), with no random sampling. Interior cells show genotype frequencies; the margins show allele frequencies.
-All frequencies are rounded to four decimal places for display.
+All runs use the fitness landscape below and uniform initial genotype frequencies; the population-genetics models use recombination fraction $r=0.5000$. Interior cells show genotype frequencies and margins show allele frequencies, rounded to four decimal places; fitnesses use two decimal places.
 
 ## Fitness landscape
 
@@ -11,7 +10,11 @@ All frequencies are rounded to four decimal places for display.
 | $A_2$ | $1.00$ | $1.01$ | $0.98$ |
 | $A_3$ | $1.01$ | $1.04$ | $1.02$ |
 
-## MWUA - linkage equilibrium
+## Deterministic frequency simulations
+
+Results after $10$ generations, with no random sampling.
+
+### MWUA (linkage equilibrium)
 
 | | $B_1$ | $B_2$ | $B_3$ | Allele frequency |
 |---|---:|---:|---:|---:|
@@ -20,7 +23,7 @@ All frequencies are rounded to four decimal places for display.
 | $A_3$ | $0.1219$ | $0.1441$ | $0.1073$ | $0.3733$ |
 | **Allele frequency** | $0.3266$ | $0.3860$ | $0.2874$ | $1.0000$ |
 
-## Selection + recombination
+### Selection + recombination
 
 | | $B_1$ | $B_2$ | $B_3$ | Allele frequency |
 |---|---:|---:|---:|---:|
@@ -33,7 +36,9 @@ Run: `python -m experiments.chastain2014_deterministic`.
 
 ## Stochastic selection + recombination (3 Dec 2026)
 
-One seeded finite-population run using the same fitness landscape, $N=900$, $r=0.5000$ and seed $42$, starting with $100$ individuals per genotype. This is our stochastic extension, not a result reported in the paper; one trajectory does not establish average behaviour.
+One run with $N=900$ and seed $42$, starting with $100$ individuals per genotype. This is our stochastic extension of the paper's example.
+
+This trajectory departs visibly from the deterministic population-genetics trajectory; for example, at generation $10$, the frequency of $B_1$ is $0.2100$ versus $0.3265$. Repeated runs are needed to quantify typical deviations.
 
 ### Generation $1$
 
