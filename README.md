@@ -49,8 +49,6 @@ The same seed, inputs and software versions give the same stochastic run. Packag
 - `experiments/chastain2014_stochastic.py`: seeded finite-population example.
 - `experiments/formatting.py`: shared console table formatting.
 
-Inputs must have nonnegative frequencies that sum to one, all genotypes including those with zero frequency, unique allele IDs across loci, and positive mean fitness. Population size must be a positive integer. Both examples use recombination fraction $0.5$. The code does not yet check all these inputs.
-
 ## Next steps
 
 - Build a generalised simulation suite and a web interface to set up runs and view results visually.
