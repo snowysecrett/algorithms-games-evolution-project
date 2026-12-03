@@ -1,6 +1,6 @@
 # Simulation results (two-locus example)
 
-All runs use the fitness landscape below and uniform initial genotype frequencies; the population-genetics models use recombination fraction $r=0.5000$. Interior cells show genotype frequencies and margins show allele frequencies, rounded to four decimal places; fitnesses use two decimal places.
+All runs start with equal genotype frequencies and use the fitnesses below. Selection + recombination uses $r=0.5000$. Table cells show genotype frequencies; the final row and column show allele frequencies. Frequencies use four decimal places and fitnesses use two.
 
 ## Fitness landscape
 
@@ -38,7 +38,7 @@ Run: `python -m experiments.chastain2014_deterministic`.
 
 One run with $N=900$ and seed $42$, starting with $100$ individuals per genotype. This is our stochastic extension of the paper's example.
 
-This trajectory departs visibly from the deterministic population-genetics trajectory; for example, at generation $10$, the frequency of $B_1$ is $0.2100$ versus $0.3265$. Repeated runs are needed to quantify typical deviations.
+This run differs from the deterministic population model. At generation $10$, the frequency of $B_1$ is $0.2100$ rather than $0.3265$. We need more runs to see how large the differences usually are.
 
 ### Generation $1$
 
