@@ -38,7 +38,7 @@ Run: `python -m experiments.chastain2014_deterministic`.
 
 One run with $N=900$ and seed $42$, starting with $100$ individuals per genotype. This is our stochastic extension of the paper's example. To simulate the effect of genetic drift, we performed random sampling after the selection and recombination steps.
 
-The results seem to suggest that genetic drift having a significant impact on the resultant frequencies. For example, at generation $10$, the frequency of $B_1$ is $0.2100$ rather than $0.3265$. 
+This run differs from the deterministic population model. For example, at generation $10$, the frequency of $B_1$ is $0.2100$ rather than $0.3265$. More runs are needed to measure the typical difference.
 
 ### Generation $10$
 
