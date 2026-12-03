@@ -1,4 +1,4 @@
-# Deterministic frequency simulation results (two-locus example, 22 Nov 2026)
+# Simulation results (two-locus example)
 
 Deterministic frequency simulations after ten generations from uniform genotype frequencies, comparing MWUA with selection followed by recombination ($r=0.5000$), with no random sampling. Interior cells show genotype frequencies; the margins show allele frequencies.
 All frequencies are rounded to four decimal places for display.
@@ -30,3 +30,27 @@ All frequencies are rounded to four decimal places for display.
 | **Allele frequency** | $0.3265$ | $0.3859$ | $0.2876$ | $1.0000$ |
 
 Run: `python -m experiments.chastain2014_deterministic`.
+
+## Stochastic selection + recombination (3 Dec 2026)
+
+One seeded finite-population run using the same fitness landscape, $N=900$, $r=0.5000$ and seed $42$, starting with $100$ individuals per genotype. This is our stochastic extension, not a result reported in the paper; one trajectory does not establish average behaviour.
+
+### Generation $1$
+
+| | $B_1$ | $B_2$ | $B_3$ | Allele frequency |
+|---|---:|---:|---:|---:|
+| $A_1$ | $0.1167$ | $0.1167$ | $0.1122$ | $0.3456$ |
+| $A_2$ | $0.0989$ | $0.1022$ | $0.1144$ | $0.3156$ |
+| $A_3$ | $0.1089$ | $0.1233$ | $0.1067$ | $0.3389$ |
+| **Allele frequency** | $0.3244$ | $0.3422$ | $0.3333$ | $1.0000$ |
+
+### Generation $10$
+
+| | $B_1$ | $B_2$ | $B_3$ | Allele frequency |
+|---|---:|---:|---:|---:|
+| $A_1$ | $0.0856$ | $0.1978$ | $0.1311$ | $0.4144$ |
+| $A_2$ | $0.0556$ | $0.1389$ | $0.0922$ | $0.2867$ |
+| $A_3$ | $0.0689$ | $0.1367$ | $0.0933$ | $0.2989$ |
+| **Allele frequency** | $0.2100$ | $0.4733$ | $0.3167$ | $1.0000$ |
+
+Run: `python -m experiments.chastain2014_stochastic`. Recorded with Python `3.9.1`, NumPy `2.0.2` and `np.random.default_rng` (`PCG64`).
