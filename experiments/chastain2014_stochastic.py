@@ -16,9 +16,9 @@ Uses a population size of N = 900.
 """
 
 from __future__ import annotations
-from evolution import state, update, stochastic
+from evolution import state
 from experiments.formatting import print_frequency_table
-import numpy as np
+from lib.simulation import Simulation, SimulationConfig
 
 # 2 loci, 3 allele variants each.
 loci: list[state.Locus] = [
@@ -51,29 +51,27 @@ fixed_population_initial_state = state.GeneralFrequencyState({
     (state.Allele("A3"), state.Allele("B3")): 1 / 9
 })
 
-fixed_population_iterative_states = [fixed_population_initial_state]
-recombination_rate = 1 / 2
-N = 900 # Multiple of 9 needed since the initial state gives 1/9 for each genotype
-seed = 42
-rng = np.random.default_rng(seed)
+config = SimulationConfig(
+    selection=True,
+    finite_population=True,
+    population_size=900,
+    recombination=True,
+    recombination_rate=0.5,
+    iterations=1000,
+    seed=42,
+)
 
-for i in range(0, 1000):
-    fixed_population_iterative_states.append(
-        stochastic.sample_population(
-            update.general_recombination_update(
-                update.general_selection_update(fitness_landscape, 
-                    fixed_population_iterative_states[i]
-                ),
-                recombination_rate
-            ),
-            N,
-            rng
-        )
-    )
-    
+result = Simulation(
+    loci=loci,
+    config=config,
+    initial_state=fixed_population_initial_state,
+    fitness_landscape=fitness_landscape,
+).run()
+
+
 for generation in (0, 1, 10, 1000):
     print_frequency_table(
-        fixed_population_iterative_states[generation],
-        loci,
-        title=f"Generation {generation} — Stochastic selection + recombination (N = {N})",
+        result.iterative_states[generation],
+        result.loci,
+        title=f"Generation {generation} — Stochastic selection + recombination (N = {config.population_size})"
     )

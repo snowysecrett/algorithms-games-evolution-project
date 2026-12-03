@@ -11,6 +11,7 @@ respectively, totalling nine genotypes.
 from __future__ import annotations
 from evolution import state, update
 from experiments.formatting import print_frequency_table
+from lib.simulation import Simulation, SimulationConfig
 
 """
 First, run the deterministic MWUA frequency simulation on the paper's example.
@@ -72,21 +73,24 @@ general_initial_state = state.GeneralFrequencyState({
     for genotype in fitness_landscape.fitness
 })
 
-general_iterative_states = [general_initial_state]
-recombination_rate = 1 / 2
-for i in range(0, 10):
-    general_iterative_states.append(
-        update.general_recombination_update(
-            update.general_selection_update(fitness_landscape, 
-                           general_iterative_states[i]
-            ),
-            recombination_rate
-        )
-    )
+config = SimulationConfig(
+    selection=True,
+    finite_population=False,
+    recombination=True,
+    recombination_rate=0.5,
+    iterations=10
+)
+
+result = Simulation(
+    loci=loci,
+    config=config,
+    initial_state=general_initial_state,
+    fitness_landscape=fitness_landscape,
+).run()
 
 for generation in (0, 1, 10):
     print_frequency_table(
-        general_iterative_states[generation],
-        loci,
+        result.iterative_states[generation],
+        result.loci,
         title=f"Generation {generation} — Deterministic selection + recombination",
     )
