@@ -17,7 +17,9 @@ The code uses the paper's example: two loci, three alleles per locus and nine ge
 - **Deterministic frequency simulation:** runs MWUA and a selection + recombination model. MWUA assumes linkage equilibrium; the population model keeps joint genotype frequencies. Neither uses random sampling.
 - **Stochastic finite-population simulation:** applies selection and recombination, then samples the next generation. The example uses $N=900$ and seed $42$.
 
-Both scripts run ten generations and print frequencies at generations 0, 1 and 10. We still need to check exact agreement with the paper's tables. The stochastic experiment extends the paper's example.
+The deterministic script runs 10 generations and prints frequencies at generations 0, 1 and 10. The stochastic script runs 1000 generations and prints frequencies at generations 0, 1, 10 and 1000.
+
+We still need to check exact agreement with the paper's tables. The stochastic experiment extends the paper's example.
 
 ## Run the experiments
 
